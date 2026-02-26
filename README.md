@@ -12,6 +12,17 @@ Everything you do here is contained within this one codespace. There is no repos
 pip install -r requirements.txt
 ```
 
+### API documentation
+
+After installing requirements, you can access automatically generated OpenAPI schema and interactive Swagger/Redoc UI once the server is running:
+
+```bash
+python manage.py runserver
+# then open in browser:
+# http://localhost:8000/api/schema/swagger-ui/
+# or http://localhost:8000/api/schema/redoc/
+```
+
 ## To collect static files:
 
 ```python

@@ -20,13 +20,34 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+# swagger / schema imports
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularSwaggerView,
+    SpectacularRedocView,
+)
+
 from hello_world.core import views as core_views
+from accounts import urls as accounts_urls
 
 urlpatterns = [
-    path("", core_views.index),
-    path("admin/", admin.site.urls),
-    path("__reload__/", include("django_browser_reload.urls")),
+    path('', core_views.index, name='index'),
+    path('api/auth/', include(accounts_urls)),
+    path('api/', include('healthcare.urls')),
+    # openapi schema and interactive docs
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path(
+        'api/schema/swagger-ui/',
+        SpectacularSwaggerView.as_view(url_name='schema'),
+        name='swagger-ui',
+    ),
+    path(
+        'api/schema/redoc/',
+        SpectacularRedocView.as_view(url_name='schema'),
+        name='redoc',
+    ),
 ]
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
