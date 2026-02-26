@@ -8,6 +8,25 @@ Everything you do here is contained within this one codespace. There is no repos
 
 ## installing dependancies
 
+> ⚠️ **Environment variables**
+>
+> The project relies on several secrets/connection settings being set via
+> environment variables.  In development you can keep them in a `.env` file
+> at the repository root; `python-decouple` will load it automatically.
+> When deploying (for example to Railway) make sure to configure the following
+> variables in the service dashboard:
+>
+> * `SECRET_KEY` – a long random string (the default in settings should only
+>   be used for testing).
+> * `DEBUG` – `True` or `False`.
+> * `ALLOWED_HOSTS` – comma‑separated hostnames.
+> * `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`.
+>
+> Without `SECRET_KEY` Django will refuse to start, which is what you saw in
+> your Railway build logs.
+
+## installing dependancies
+
 ```python
 pip install -r requirements.txt
 ```

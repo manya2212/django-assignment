@@ -22,7 +22,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY')
+# ``decouple.config`` will read from the
+# environment or from a local .env file.  When deployed (e.g. on Railway)
+# there is usually no .env, so the value *must* be supplied as an
+# environment variable.  A default is provided here only to allow the
+# container to start without crashing; **do not use the default in
+# production**.
+SECRET_KEY = config('SECRET_KEY', default='unsafe-default-secret-key')
+
+# the rest of the settings follow
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='').split(',')
